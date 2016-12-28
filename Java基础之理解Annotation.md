@@ -1,4 +1,3 @@
-
 一、概念
 
 　　	Annontation是Java5开始引入的新特征。中文名称一般叫注解。它提供了一种安全的类似注释的机制，用来将任何的信息或元数据（metadata）与程序元素（类、方法、成员变量等）进行关联。
@@ -66,7 +65,7 @@ Annontation像一种修饰符一样，应用于包、类型、构造方法、方
 代码：
 
     @SuppressWarnings(value={"unchecked","fallthrough"})
-    
+
     public void lintTrap() { /* sloppy method body omitted */ }
 
 在这个例子中SuppressWarnings annotation类型只定义了一个单一的成员，所以只有一个简单的value={...}作为name=value对。又由于成员值是一个数组，故使用大括号来声明数组值。
@@ -95,8 +94,48 @@ Annontation像一种修饰符一样，应用于包、类型、构造方法、方
 
 @interface用来声明一个注解，其中的每一个方法实际上是声明了一个配置参数。方法的名称就是参数的名称，返回值类型就是参数的类型。可以通过default来声明参数的默认值。在这里可以看到@Retention和@Target这样的元注解，用来声明注解本身的行为。@Retention用来声明注解的保留策略，有CLASS、RUNTIME和SOURCE这三种，分别表示注解保存在类文件、JVM运行时刻和源代码中。只有当声明为RUNTIME的时候，才能够在运行时刻通过反射API来获取到注解的信息。@Target用来声明注解可以被添加在哪些类型的元素上，如类型、方法和域等。
 
+元注解是指注解的注解。包括  @Retention @Target @Document @Inherited四种。
 
+1.1、@Retention: 定义注解的保留策略
+
+@Retention: 定义注解的保留策略
+
+@Retention(RetentionPolicy.SOURCE)   //注解仅存在于源码中，在class字节码文件中不包含
+
+@Retention(RetentionPolicy.CLASS)     // 默认的保留策略，注解会在class字节码文件中存在，但运行时无法获得，
+
+@Retention(RetentionPolicy.RUNTIME)  // 注解会在class字节码文件中存在，在运行时可以通过反射获取到，很多情况使用这种注解。
+
+1.2、@Target：定义注解的作用目标
+
+@Target(ElementType.TYPE)   //接口、类、枚举、注解
+
+@Target(ElementType.FIELD) //字段、枚举的常量
+
+@Target(ElementType.METHOD) //方法
+
+@Target(ElementType.PARAMETER) //方法参数
+
+@Target(ElementType.CONSTRUCTOR)  //构造函数
+
+@Target(ElementType.LOCAL_VARIABLE)//局部变量
+
+@Target(ElementType.ANNOTATION_TYPE)//注解
+
+@Target(ElementType.PACKAGE) ///包   
+
+ 由以上的源码可以知道，他的elementType 可以有多个，一个注解可以为类的，方法的，字段的等等
+
+1.3、@Document：说明该注解将被包含在javadoc中 
+
+1.4、@Inherited：说明子类可以继承父类中的该注解
 
 转载
+
+
+
 http://www.cnblogs.com/mandroid/archive/2011/07/18/2109829.html
+
 http://www.infoq.com/cn/articles/cf-java-annotation
+
+http://blog.csdn.net/yixiaogang109/article/details/7328466
