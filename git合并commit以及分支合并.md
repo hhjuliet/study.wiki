@@ -15,3 +15,15 @@ rebase和merge的区别
 
 
 http://blog.isming.me/2014/09/26/git-rebase-merge/
+
+
+
+git合并commit
+
+
+git rebase –i HEAD~2//2表示前两条记录合并
+
+
+
+后面根据
+http://www.jianshu.com/p/964de879904a步骤
