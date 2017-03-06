@@ -177,7 +177,7 @@ l  plus.intern()==ab
 
 ####java集合类
 
-
+```
 Collection
 ├List
 │├LinkedList
@@ -189,7 +189,13 @@ Map
 ├Hashtable
 ├HashMap
 └WeakHashMap
+```
 
+#####Collection
+
+>Collection是最基本的集合接口，一个Collection代表一组Object，即Collection的元素。一些Collection允许相同元素，而一些不行。一些能排序，而另一些不行。
+
+Java SDK不提供直接继承自Collection
 
 
 
