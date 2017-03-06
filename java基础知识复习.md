@@ -166,7 +166,8 @@ l  plus.intern()==ab
 >App ClassLoader:称为系统类加载器，负责加载应用程序classpath目录下所有的jar和class文件
 
 #####为什么要使用双亲委托这种模型呢？
-       因为这样可以避免重复加载，当父亲已经加载了该类的时候，就没有必要子ClassLoader再加载一次。考虑到安全因素，我们试想一下，如果不使用这种委托模式，那我们就可以随时使用自定义的String来动态替代java核心api中定义的类型，这样会存在非常大的安全隐患，而双亲委托的方式，就可以避免这种情况，因为String已经在启动时就被引导类加载器（Bootstrcp ClassLoader）加载，所以用户自定义的ClassLoader永远也无法加载一个自己写的String，除非你改变JDK中ClassLoader搜索类的默认算法。
+
+>因为这样可以避免重复加载，当父亲已经加载了该类的时候，就没有必要子ClassLoader再加载一次。考虑到安全因素，我们试想一下，如果不使用这种委托模式，那我们就可以随时使用自定义的String来动态替代java核心api中定义的类型，这样会存在非常大的安全隐患，而双亲委托的方式，就可以避免这种情况，因为String已经在启动时就被引导类加载器（Bootstrcp ClassLoader）加载，所以用户自定义的ClassLoader永远也无法加载一个自己写的String，除非你改变JDK中ClassLoader搜索类的默认算法。
 
 ######JVM在搜索类的时候，又是如何判定两个class是相同的呢？
 
@@ -175,6 +176,7 @@ l  plus.intern()==ab
 ![](http://hi.csdn.net/attachment/201202/25/0_13301699801ybH.gif)
 
 ####java集合类
+
 
 Collection
 ├List
