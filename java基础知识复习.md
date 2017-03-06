@@ -149,11 +149,44 @@ l  plus.intern()==ab
 
 >分代收集算法：新生代用复制，老生代用标记整理。
 
+>对象优先在Eden分配，当Eden没有足够的空间时，虚拟机将发起一次Minor GC。大对象直接进入老年代，例如很长的字符串以及数组。长期存活的对象将进入老年代，虚拟机给每个对象定义了Age计数器，如果对象在Eden出生，并且能被Survior空间容纳，年龄就增加一岁。对象在Survior区中每熬过一岁，年龄就会增加一岁，当它年龄增加到一定程度（默认十五岁），就会被晋升到老年代中。为了更好适应不同程序的内存情况，虚拟机也不是永远要求对象的年龄必须达到默认值，如果Survior空间中相同年龄所有对象大小总和超过Survior空间的一半，年龄大于等于该年龄的对象就直接进入老年代。
+
+#####类文件结构：ClassLoader
+
+>当写好一个java程序后，不管是CS还是BS应用，都是由.class文件组织而成的一个完整的java程序，当程序在运行时，会调用该程序的一个入口函数，而这些都封装在不同的class文件中。
 
 
+######java默认提供的三个classloader
 
 
+>BootStrap ClassLoader：称为启动类加载器，是Java类加载层次中最顶层的类加载器，负责加载JDK中的核心类库。
 
+>Extension classLoader:称为拓展类加载器，负责加载java的拓展类库，默认加载JAVA_HOME/jre/lib/ext/类目下所有的jar
+
+>App ClassLoader:称为系统类加载器，负责加载应用程序classpath目录下所有的jar和class文件
+
+#####为什么要使用双亲委托这种模型呢？
+       因为这样可以避免重复加载，当父亲已经加载了该类的时候，就没有必要子ClassLoader再加载一次。考虑到安全因素，我们试想一下，如果不使用这种委托模式，那我们就可以随时使用自定义的String来动态替代java核心api中定义的类型，这样会存在非常大的安全隐患，而双亲委托的方式，就可以避免这种情况，因为String已经在启动时就被引导类加载器（Bootstrcp ClassLoader）加载，所以用户自定义的ClassLoader永远也无法加载一个自己写的String，除非你改变JDK中ClassLoader搜索类的默认算法。
+
+######JVM在搜索类的时候，又是如何判定两个class是相同的呢？
+
+***JVM在判断两个class是否相同时，不仅要判断两个类名是否相同，而且要判断是否由同一个类加载器实例加载。只有两者都满足的情况下，JVM才认为这两个class是相同的。
+
+![](http://hi.csdn.net/attachment/201202/25/0_13301699801ybH.gif)
+
+####java集合类
+
+Collection
+├List
+│├LinkedList
+│├ArrayList
+│└Vector
+│　└Stack
+└Set
+Map
+├Hashtable
+├HashMap
+└WeakHashMap
 
 
 
