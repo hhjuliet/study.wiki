@@ -19,8 +19,8 @@
 >由于JVM栈是线程私有的，因此其在内存分配上非常高效，并且当线程运行完毕后，这些内存也就被自动回收。
 
 >当JVM栈的空间不足时，会抛出StackOverflowError的错误，在Sun JDK中可以通过-Xss来指定栈的大小，例如如下代码：
-```java
 
+```java
 new Thread(new Runnable(){
 
            public void run() {
