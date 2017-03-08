@@ -425,6 +425,8 @@ final Node<K,V> getNode(int hash, Object key) {
 
 #####KMP算法
 
+*有一个字符串"BBC ABCDAB ABCDABCDABDE"，我想知道，里面是否包含另一个字符串"ABCDABD"？*
+
 *KMP最基本的思路是被匹配序列一直往后移，或者停住，不会回退！*
 ![](http://image.beekka.com/blog/201305/bg2013050109.png)
 
@@ -437,6 +439,7 @@ final Node<K,V> getNode(int hash, Object key) {
 　　－　"ABCDAB"的前缀为[A, AB, ABC, ABCD, ABCDA]，后缀为[BCDAB, CDAB, DAB, AB, B]，共有元素为"AB"，长度为2；
 　　－　"ABCDABD"的前缀为[A, AB, ABC, ABCD, ABCDA, ABCDAB]，后缀为[BCDABD, CDABD, DABD, ABD, BD, D]，共有元素的长度为0。
 ```
+#####求最长前缀的方法
 
 
 
