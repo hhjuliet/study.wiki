@@ -1,9 +1,9 @@
-###JVM虚拟机
+### JVM虚拟机
 
-####Java内存区域
+#### Java内存区域
 ![](http://img.my.csdn.net/uploads/201302/28/1362052704_3271.jpg)
 
-#####程序计数器
+##### 程序计数器
 
 >记录当前线程所执行的字节码行号，字节码解释器工作时就是通过改变当前线程的程序计数器选取下一条字节码指令来工作的。任何分支、循环、方法调用、判断、异常处理、线程等待以及线程恢复、递归等等就是通过这个计数器完成的。
 
@@ -11,7 +11,7 @@
 
 >如果所调用的方法为native的，则PC寄存器中不存储任何信息。
 
-#####JVM栈(java栈、虚拟机栈)
+##### JVM栈(java栈、虚拟机栈)
 
 
 >java栈是线程私有的，每个线程都会创建JVM栈，把一个方法从调用到执行完成，就对应着一个栈帧从虚拟机进栈到出栈的过程。JVM栈中存放为当前线程中局部的基本类型的变量（java中定义的八种基本类型：：boolean、char、byte、short、int、long、float、double），部分返回结果以及stack Frame，非基本类型的对象在JVM栈上仅存放一个指向堆上的地址，因此java中基本变量是值传递，而非基本类型的变量是引用传递，sun jdk的实现中jvm栈的空间是物理内存上分配的，而不是从堆上分配。
@@ -54,23 +54,23 @@ loop (i);
 }).start();
 ```
 
-#####堆
+##### 堆
 
 >JVM中存储对象实例以及数组值的区域，java中所有通过new创建的对象内存都在此分配，heap中对象的内存需要等待GC回收，，Heap在32位的操作系统上最大为2G，在64位的操作系统上则没有限制，其大小通过-Xms和-Xmx来控制，-Xms为JVM启动时申请的最小Heap内存，默认为物理内存的1/64但小于1G，-Xmx为JVM可申请的最大Heap内存，默认为物理内存的1/4，默认当空余堆内存小于40%时，JVM会增大Heap的大小到-Xmx指定的大小，可通过-XX:MinHeapFreeRatio=来指定这个比例，当空余堆内存大于70%时，JVM会将Heap的大小往-Xms指定的大小调整，可通过-XX:MaxHeapFreeRatio=来指定这个比例，但对于运行系统而言，为了避免频繁的Heap Size的大小，通常都会将-Xms和-Xmx的值设成一样，因此这两个用于调整比例的参数通常是没用的。其实jvm中对于堆内存的分配、使用、管理、收集等有更为精巧的设计，具体可以在JVM堆内存分析中进行详细介绍。
 
 >当堆中需要使用的内存超过其允许的大小时，会抛出OutOfMemory的错误信息。
 
-#####方法区域
+##### 方法区域
 
 >存放了加载的类的信息，类中的静态变量，类中定义为final类型的常量，类中的Field信息，类中的方法信息，当开发人员在程序中通过Class对象中的getName/isInterface方法来获取信息时，这些数据都来源于方法区域。同样，方法区域也是全局共享的，它在虚拟机启动时在一定的条件下它也会被GC，当方法区域需要使用的内存超过其允许的大小时，会抛出OutOfMemory的错误信息。
 
 >在Sun JDK中这块区域对应的为PermanetGeneration，又称为持久代，默认为64M，可通过-XX:PermSize以及-XX:MaxPermSize来指定其大小。
 
 
-#####运行时常量池
+##### 运行时常量池
 >是方法区的一部分，用于存放编译期生成的各种字面量和符号引用，类似C中的符号表，存放的为类中的固定的常量信息、方法和Field的引用信息等，其空间从方法区域中分配。类或接口的常量池在该类的class文件被java虚拟机成功装载时分配。用于存储编译期生成的各种字面量和符号引用，这部分内容将在类加载后进入方法区的运行时常量池中存放。
 
-#####本地方法堆栈
+##### 本地方法堆栈
 >JVM采用本地方法堆栈来支持native方法的执行，此区域用于存储每个native方法调用的状态。
 
 ```java
@@ -131,16 +131,16 @@ l  plus.intern()==ab
 
 转载自http://blog.csdn.net/zhaozheng7758/article/details/8623562
 
-####垃圾收集器与内存分配策略
+#### 垃圾收集器与内存分配策略
 
-#####在什么时候执行垃圾收集？对象已死的时候，怎么判断对象已死？
+##### 在什么时候执行垃圾收集？对象已死的时候，怎么判断对象已死？
 
-######引用器引用算法，给对象添加一个引用计数器，每当有地方引用它，计数器数值加一，引用失效的时候，计数器数值减一，任何时刻计数器为0，就是不可能再引用的。不好，1.难以解决对象之间相互引用的问题，比如ObjA.instance = ObjB.instance，ObjB.instance = ObjA.instance,除此之外，这两个对象再无任何其他引用，因为它们互相引用对方，导致它们引用计数不为0，于是引用算法无法通过GC收集它们。2.需要编译器配合，编译器需要生成特殊指令来进行引用计数的操作。
+###### 引用器引用算法，给对象添加一个引用计数器，每当有地方引用它，计数器数值加一，引用失效的时候，计数器数值减一，任何时刻计数器为0，就是不可能再引用的。不好，1.难以解决对象之间相互引用的问题，比如ObjA.instance = ObjB.instance，ObjB.instance = ObjA.instance,除此之外，这两个对象再无任何其他引用，因为它们互相引用对方，导致它们引用计数不为0，于是引用算法无法通过GC收集它们。2.需要编译器配合，编译器需要生成特殊指令来进行引用计数的操作。
 
-######可达性分析算法，通过一系列GC roots对象作为起点，当一个对象到GC Roots没有任何引用链相连，则证明这个对象是不可用的。GC root的对象包括：1.虚拟机栈中引用的对象2.方法区中类静态变量引用的对象3.方法区中常量引用的对象4.本地方法栈中JNI引用的对象。
+###### 可达性分析算法，通过一系列GC roots对象作为起点，当一个对象到GC Roots没有任何引用链相连，则证明这个对象是不可用的。GC root的对象包括：1.虚拟机栈中引用的对象2.方法区中类静态变量引用的对象3.方法区中常量引用的对象4.本地方法栈中JNI引用的对象。
 >强引用》软引用》弱引用》虚引用
 
-######垃圾收集算法
+###### 垃圾收集算法
 >标记-清除算法：首先标记出要回收的对象，在标记完成时，统一回收所有被标记的对象。缺点，1.标记/清除效率都不高2.清除后产生大量不连续的内存碎片。
 
 >复制算法：将可用内存按照容量划分为大小相等的两块，每次只使用其中一块，当这一块的内存用完了，就将还存活的对象复制到另一块上。移动堆顶指针，按照顺序分配内存即可。缺点：将可用内存缩小了一半。回收新生代.
@@ -151,12 +151,12 @@ l  plus.intern()==ab
 
 >对象优先在Eden分配，当Eden没有足够的空间时，虚拟机将发起一次Minor GC。大对象直接进入老年代，例如很长的字符串以及数组。长期存活的对象将进入老年代，虚拟机给每个对象定义了Age计数器，如果对象在Eden出生，并且能被Survior空间容纳，年龄就增加一岁。对象在Survior区中每熬过一岁，年龄就会增加一岁，当它年龄增加到一定程度（默认十五岁），就会被晋升到老年代中。为了更好适应不同程序的内存情况，虚拟机也不是永远要求对象的年龄必须达到默认值，如果Survior空间中相同年龄所有对象大小总和超过Survior空间的一半，年龄大于等于该年龄的对象就直接进入老年代。
 
-#####类文件结构：ClassLoader
+##### 类文件结构：ClassLoader
 
 >当写好一个java程序后，不管是CS还是BS应用，都是由.class文件组织而成的一个完整的java程序，当程序在运行时，会调用该程序的一个入口函数，而这些都封装在不同的class文件中。
 
 
-######java默认提供的三个classloader
+###### java默认提供的三个classloader
 
 
 >BootStrap ClassLoader：称为启动类加载器，是Java类加载层次中最顶层的类加载器，负责加载JDK中的核心类库。
@@ -165,17 +165,17 @@ l  plus.intern()==ab
 
 >App ClassLoader:称为系统类加载器，负责加载应用程序classpath目录下所有的jar和class文件
 
-#####为什么要使用双亲委托这种模型呢？
+##### 为什么要使用双亲委托这种模型呢？
 
 >因为这样可以避免重复加载，当父亲已经加载了该类的时候，就没有必要子ClassLoader再加载一次。考虑到安全因素，我们试想一下，如果不使用这种委托模式，那我们就可以随时使用自定义的String来动态替代java核心api中定义的类型，这样会存在非常大的安全隐患，而双亲委托的方式，就可以避免这种情况，因为String已经在启动时就被引导类加载器（Bootstrcp ClassLoader）加载，所以用户自定义的ClassLoader永远也无法加载一个自己写的String，除非你改变JDK中ClassLoader搜索类的默认算法。
 
-######JVM在搜索类的时候，又是如何判定两个class是相同的呢？
+###### JVM在搜索类的时候，又是如何判定两个class是相同的呢？
 
 **JVM在判断两个class是否相同时，不仅要判断两个类名是否相同，而且要判断是否由同一个类加载器实例加载。只有两者都满足的情况下，JVM才认为这两个class是相同的。**
 
 ![](http://hi.csdn.net/attachment/201202/25/0_13301699801ybH.gif)
 
-####java集合类
+#### java集合类
 
 ```
 Collection
@@ -192,24 +192,24 @@ Map
 └WeakHashMap
 ```
 
-#####Collection
+##### Collection
 
 >Collection是最基本的集合接口，一个Collection代表一组Object，即Collection的元素。一些Collection允许相同元素，而一些不行。一些能排序，而另一些不行。
 
 Java SDK不提供直接继承自Collection
 
-#####List
+##### List
 
 >List是有序的Collection，使用此接口能够精确控制每个元素的插入位置，用户能够用索引来访问List中的元素，这类似java的数组，和下面提到的Set不同，List允许有相同的元素。
 
-#####LinkedList
+##### LinkedList
 
 >LinkedList实现了List接口，允许null元素。此外LinkedList提供额外的get，remove，insert方法在 LinkedList的首部或尾部。这些操作使LinkedList可被用作堆栈（stack），队列（queue）或双向队列（deque）。
 
 >注意LinkedList没有同步方法。如果多个线程同时访问一个List，则必须自己实现访问同步。一种解决方法是在创建List时构造一个同步的List：
 　　　　List list = Collections.synchronizedList(new LinkedList(...));
 
-#####ArrayList类
+##### ArrayList类
 
 >ArrayList实现了可变大小的数组。它允许所有元素，包括null。ArrayList没有同步。size，isEmpty，get，set方法运行时间为常数。但是add方法开销为分摊的常数，添加n个元素需要O(n)的时间。其他的方法运行时间为线性。
 
@@ -217,27 +217,27 @@ Java SDK不提供直接继承自Collection
 
 >和LinkedList一样，ArrayList也是非同步的（unsynchronized）。
 
-#####Vector类
+##### Vector类
 
 >Vector非常类似ArrayList，但是Vector是同步的。由Vector创建的Iterator，虽然和 ArrayList创建的Iterator是同一接口，但是，因为Vector是同步的，当一个Iterator被创建而且正在被使用，另一个线程改变了 Vector的状态（例如，添加或删除了一些元素），这时调用Iterator的方法时将抛出 ConcurrentModificationException，因此必须捕获该异常。
 
 
-#####Stack类
+##### Stack类
 
 >Stack继承自Vector，实现一个后进先出的堆栈。Stack提供5个额外的方法使得Vector得以被当作堆栈使用。基本的push和pop 方法，还有peek方法得到栈顶的元素，empty方法测试堆栈是否为空，search方法检测一个元素在堆栈中的位置。Stack刚创建后是空栈。
 
-#####Set接口
+##### Set接口
 
 >Set是一种不包含重复的元素的Collection，即任意的两个元素e1和e2都有e1.equals(e2)=false，Set最多有一个null元素。
 >很明显，Set的构造函数有一个约束条件，传入的Collection参数不能包含重复的元素。
 >请注意：必须小心操作可变对象（Mutable Object）。如果一个Set中的可变元素改变了自身状态导致Object.equals(Object)=true将导致一些问题。
 
 
-#####Map接口
+##### Map接口
 
 *请注意，Map没有继承Collection接口，Map提供key到value的映射。一个Map中不能包含相同的key，每个key只能映射一个 value。Map接口提供3种集合的视图，Map的内容可以被当作一组key集合，一组value集合，或者一组key-value映射。*
 
-#####HashTable类
+##### HashTable类
 
 >Hashtable继承Map接口，实现一个key-value映射的哈希表。任何非空（non-null）的对象都可作为key或者value。添加数据使用put(key, value)，取出数据使用get(key)，这两个基本操作的时间开销为常数。
 
@@ -253,7 +253,7 @@ Java SDK不提供直接继承自Collection
 >由于作为key的对象将通过计算其散列函数来确定与之对应的value的位置，因此任何作为key的对象都必须实现hashCode和equals方 法。hashCode和equals方法继承自根类Object，如果你用自定义的类当作key的话，要相当小心，按照散列函数的定义，如果两个对象相 同，即obj1.equals(obj2)=true，则它们的hashCode必须相同，但如果两个对象不同，则它们的hashCode不一定不同，如 果两个不同对象的hashCode相同，这种现象称为冲突，冲突会导致操作哈希表的时间开销增大，所以尽量定义好的hashCode()方法，能加快哈希 表的操作。
 》如果相同的对象有不同的hashCode，对哈希表的操作会出现意想不到的结果（期待的get方法返回null），要避免这种问题，只需要牢记一条：*要同时复写equals方法和hashCode方法，而不要只写其中一个。*
 
-#####HashMap类
+##### HashMap类
 
 >HashMap和Hashtable类似，不同之处在于HashMap是非同步的，并且允许null，即null value和null key，但是将HashMap视为Collection时（values()方法可返回Collection），其迭代子操作时间开销和HashMap 的容量成比例。因此，如果迭代操作的性能相当重要的话，不要将HashMap的初始化容量Capacity（Capacity就是bucket的大小）设得过高，或者load factor（bucket填满程度的最大比例）过低。
 
@@ -361,14 +361,14 @@ final Node<K,V> getNode(int hash, Object key) {
 
 详见http://yikun.github.io/2015/04/01/Java-HashMap%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86%E5%8F%8A%E5%AE%9E%E7%8E%B0/
 
-####以上Collection相互区别：
-#####Vector和ArrayList
+#### 以上Collection相互区别：
+##### Vector和ArrayList
 1.vector是线程同步的，所以它也是线程安全的，而arraylist是线程异步的，是不安全的。如果不考虑到线程的安全因素，一般用arraylist效率比较高。
 2.如果集合中的元素的数目大于目前集合数组的长度时，vector增长率为目前数组长度的100%,而arraylist增长率为目前数组长度的50%.如过在集合中使用数据量比较大的数据，用vector有一定的优势。
 3.如果查找一个指定位置的数据，vector和arraylist使用的时间是相同的，都是0(1),这个时候使用vector和arraylist都可以。而如果移动一个指定位置的数据花费的时间为0(n-i)n为总长度，这个时候就应该考虑到使用linklist,因为它移动一个指定位置的数据所花费的时间为0(1),而查询一个指定位置的数据时花费的时间为0(i)。
 4.ArrayList 和Vector是采用数组方式存储数据，此数组元素数大于实际存储的数据以便增加和插入元素，都允许直接序号索引元素，但是插入数据要设计到数组元素移动 等内存操作，*所以索引数据快插入数据慢*，Vector由于使用了synchronized方法（线程安全）所以性能上比ArrayList要 差，LinkedList使用*双向链表实现存储，按序号索引数据需要进行向前或向后遍历*，但是插入数据时只需要记录本项的前后项即可，*所以插入数度较快*！
 
-#####arraylist和linkedlist
+##### arraylist和linkedlist
 
 1.ArrayList是实现了基于动态数组的数据结构，LinkedList基于链表的数据结构。
 2.对于随机访问get和set，ArrayList觉得优于LinkedList，因为LinkedList要移动指针。
@@ -376,13 +376,13 @@ final Node<K,V> getNode(int hash, Object key) {
 
 >这一点要看实际情况的。若只对单条数据插入或删除，ArrayList的速度反而优于LinkedList。但若是批量随机的插入删除数 据，LinkedList的速度大大优于ArrayList. 因为ArrayList每插入一条数据，要移动插入点及之后的所有数据。
 
-#####HashMap与TreeMap
+##### HashMap与TreeMap
 1.HashMap通过hashcode对其内容进行快速查找，而TreeMap中所有的元素都保持着某种固定的顺序，如果你需要得到一个有序的结果你就应该使用TreeMap（HashMap中元素的排列顺序是不固定的）。
 
 2.“集合框架”提供两种常规的Map实现：HashMap和TreeMap (TreeMap实现SortedMap接口)。
 3.在Map 中插入、删除和定位元素，HashMap 是最好的选择。但如果您要按自然顺序或自定义顺序遍历键，那么TreeMap会更好。使用HashMap要求添加的键类明确定义了hashCode()和 equals()的实现。这个TreeMap没有调优选项，因为该树总处于平衡状态。
 
-#####hashtable与hashmap
+##### hashtable与hashmap
 
 1.历史原因:Hashtable是基于陈旧的Dictionary类的，HashMap是Java 1.2引进的Map接口的一个实现
 2.同步性:Hashtable是线程安全的，也就是说是同步的，而HashMap是线程序不安全的，不是同步的
@@ -392,17 +392,17 @@ final Node<K,V> getNode(int hash, Object key) {
 
 
 
-###数据库
+### 数据库
 
-####ACID
+#### ACID
 >原子性：一个事务（transaction）中的所有操作，要么全部完成，要么全部不完成，不会结束在中间某个环节。事务在执行过程中发生错误，会被回滚（Rollback）到事务开始前的状态，就像这个事务从来没有执行过一样。
 >一致性：在事务开始之前和事务结束以后，数据库的完整性没有被破坏。这表示写入的资料必须完全符合所有的预设规则，这包含资料的精确度、串联性以及后续数据库可以自发性地完成预定的工作。
 >隔离性：数据库允许多个并发事务同时对其数据进行读写和修改的能力，隔离性可以防止多个事务并发执行时由于交叉执行而导致数据的不一致。事务隔离分为不同级别，包括读未提交（Read uncommitted）、读提交（read committed）、可重复读（repeatable read）和串行化（Serializable）。
 >持久性：事务处理结束后，对数据的修改就是永久的，即便系统故障也不会丢失。
 
-###操作系统
+### 操作系统
 
-####CPU调度算法
+#### CPU调度算法
 
 1.先到先服务调度FCFS（first-come,first-served）
 当一个进程进入到就需队列，其pcb就被链接到队列的尾部，当CPU空闲时，CPU被分配给位于队列头的进程。接着，该运行进程从队列中被删除。
@@ -423,7 +423,7 @@ final Node<K,V> getNode(int hash, Object key) {
 6.多级反馈队列调度
 >对于多级队列调度算法，通常进程进入系统时，被永久地分配到一个队列，进程并不在队列之间移动。
 
-#####KMP算法
+##### KMP算法
 
 *有一个字符串"BBC ABCDAB ABCDABCDABDE"，我想知道，里面是否包含另一个字符串"ABCDABD"？*
 
@@ -439,10 +439,10 @@ final Node<K,V> getNode(int hash, Object key) {
 　　－　"ABCDAB"的前缀为[A, AB, ABC, ABCD, ABCDA]，后缀为[BCDAB, CDAB, DAB, AB, B]，共有元素为"AB"，长度为2；
 　　－　"ABCDABD"的前缀为[A, AB, ABC, ABCD, ABCDA, ABCDAB]，后缀为[BCDABD, CDABD, DABD, ABD, BD, D]，共有元素的长度为0。
 ```
-#####求最长前缀的方法
+##### 求最长前缀的方法
 
 
-####并发编程
+#### 并发编程
 >线程的几种状态
 ```
 1.创建状态。在生成线程对象，并没有调用该对象的start方法，这是线程处于创建状态。 
