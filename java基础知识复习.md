@@ -472,9 +472,7 @@ http://upload-images.jianshu.io/upload_images/650075-b50cffd6ed9e15df.jpg?imageM
 G1收集器有计划的避免在整个java堆中进行全区域的垃圾收集，** G1跟踪各个Region里面垃圾堆积的价值大小，在后台维护一个优先列表，每次根据允许的手机时间，优先回收价值最大的Region。 **
 
 初始->并发->最终标记->筛选回收（筛选回收阶段首先对各个Region的回收价值和成本进行排序，根据用户所期望的GC停顿时间来制定回收计划，这个阶段其实也可以做到与用户程序一起并发执行，但是因为只回收一部分Region，时间是用户可控制的，而且停顿用户线程将大幅提高收集效率。）
-
-http://upload-images.jianshu.io/upload_images/650075-6c9c9253495eb757.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240
-
+![]( http://upload-images.jianshu.io/upload_images/650075-6c9c9253495eb757.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 
 
