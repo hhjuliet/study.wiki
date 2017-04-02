@@ -461,7 +461,9 @@ final Node<K,V> getNode(int hash, Object key) {
 并发清除（CMS concurrent sweep）
 并发清除阶段会清除对象。
 ```
-http://upload-images.jianshu.io/upload_images/650075-b50cffd6ed9e15df.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240
+
+![](http://upload-images.jianshu.io/upload_images/650075-b50cffd6ed9e15df.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+
 >缺点：
 1. 对CPU资源非常敏感，（CPU数量+3）/ 4，CPU越多，开线程越多，占用越少，CPU越少，对用户程序影响较大
 2. CMS收集器无法处理浮动垃圾，收集的时候还在产生垃圾，于是CMS不能等老年代几乎完全被填满了再进行收集，需要预留一部分出来，如果CMS运行期间预留的内存无法满足程序需要，就会出现一次“Concurrent Mode Failure”失败，这个时候就需要启用Serial Old收集器来重新进行老年代的垃圾收集。
