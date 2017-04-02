@@ -438,8 +438,34 @@ final Node<K,V> getNode(int hash, Object key) {
 方法未找到异常：NoSuchMethodException
 ```
 
+#### java垃圾收集器
 
+![](http://upload-images.jianshu.io/upload_images/650075-8c5080659578032d.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
+1. Serial收集器（非并行，非并发，单线程，stop the world简暴力）
+2. ParNew收集器（并发，多CPU适用）
+3. Parallel Scavenge收集器（并行，关注吞吐量，复制算法收集器）
+4. Serial Old收集器，serial老年代版本，标记整理算法
+5. Parallel Old收集器，Parallel Scavenge老年代版本，(并发，标记-整理算法）
+6. CMS收集器，获取最短回收停顿时间，应用较广，标记-清除算法
+```
+初始标记（CMS initial mark）
+初始标记仅仅只是标记一下GC Roots能直接关联到的对象，速度很快，需要“Stop The World”。
+
+并发标记（CMS concurrent mark）
+并发标记阶段就是进行GC Roots Tracing的过程。
+
+重新标记（CMS remark）
+重新标记阶段是为了修正并发标记期间因用户程序继续运作而导致标记产生变动的那一部分对象的标记记录，这个阶段的停顿时间一般会比初始标记阶段稍长一些，但远比并发标记的时间短，仍然需要“Stop The World”。
+
+并发清除（CMS concurrent sweep）
+并发清除阶段会清除对象。
+```
+http://upload-images.jianshu.io/upload_images/650075-b50cffd6ed9e15df.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240
+>缺点：
+1. 对CPU资源非常敏感，（CPU数量+3）/ 4，CPU越多，开线程越多，占用越少，CPU越少，对用户程序影响较大
+2. CMS收集器无法处理浮动垃圾，收集的时候还在产生垃圾，于是CMS不能等老年代几乎完全被填满了再进行收集，需要预留一部分出来，如果CMS运行期间预留的内存无法满足程序需要，就会出现一次“Concurrent Mode Failure”失败，这个时候就需要启用Serial Old收集器来重新进行老年代的垃圾收集。
+3. CMS收集器会产生大量空间碎片，CMS基于“标记-清楚”算法，意味着收集结束时会有大量空间碎片产生。碎片太多会导致无法给大对象找到足够大的连续空间来分配当前对象，不得不提前触发一次Full GC。
 
 
 
